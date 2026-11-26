@@ -28,7 +28,7 @@ dependencies:
   permission_handler: ^12.0.1
   path_provider: ^2.1.5
   http: ^1.6.0
-  connectivity_plus: ^7.3.2
+  connectivity_plus: any
   shimmer: ^3.0.0
   showcaseview: ^5.0.1
   widget_zoom: ^0.0.4

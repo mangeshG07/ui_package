@@ -83,6 +83,8 @@ class DropdownSearchComponent<T> extends StatelessWidget {
         searchFieldProps: TextFieldProps(
           style: TextStyle(color: Colors.black, fontSize: 14.sp),
           decoration: InputDecoration(
+            fillColor: Colors.white,
+            filled: true,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 10,
               vertical: 6,

@@ -36,10 +36,13 @@ class DropdownSearchComponent<T> extends StatelessWidget {
       selectedItem: preselectedValue,
       compareFn: (item1, item2) => item1 == item2,
       validator: validator,
+      textProps: TextProps(
+        style: TextStyle(color: Colors.black, fontSize: 14.sp),
+      ),
       decoratorProps: DropDownDecoratorProps(
         decoration: InputDecoration(
           labelText: hintText,
-          labelStyle: TextStyle(fontSize: 12.sp, color: AppColors.grey200),
+          labelStyle: TextStyle(fontSize: 12.sp, color: AppColors.grey500),
           filled: true,
           isDense: true,
           fillColor: Colors.white,
@@ -64,13 +67,25 @@ class DropdownSearchComponent<T> extends StatelessWidget {
         fit: FlexFit.loose,
         constraints: BoxConstraints.tightFor(height: dropdownHeight),
         showSearchBox: showSearchBox,
-        menuProps: const MenuProps(backgroundColor: Colors.white),
-
+        menuProps: const MenuProps(
+          backgroundColor: Colors.white,
+          color: Colors.black,
+        ),
+        itemBuilder: (context, item, isDisabled, isSelected) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Text(
+              itemAsString?.call(item) ?? item.toString(),
+              style: TextStyle(color: Colors.black, fontSize: 14.sp),
+            ),
+          );
+        },
         searchFieldProps: TextFieldProps(
+          style: TextStyle(color: Colors.black, fontSize: 14.sp),
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 10,
-              vertical: 6, // smaller search box
+              vertical: 6,
             ),
             border: _borderStyle(),
             hintText: searchHintText,
